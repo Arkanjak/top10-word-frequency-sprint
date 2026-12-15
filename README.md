@@ -13,19 +13,19 @@ than 10 distinct words exist, all of them are printed.
 ## How to run
 
 ```sh
-node main.mjs
+node main.ts
 ```
 
 Three input modes, checked in this order:
 
 1. If `/input` exists and contains `.in` files, each `/input/<id>.in` is
    processed to `/output/<id>.out` (`/output` is created if needed).
-2. Else if an `input/` folder next to `main.mjs` contains `.in` files, each
-   is processed to `output/<id>.out` next to `main.mjs`.
+2. Else if an `input/` folder next to `main.ts` contains `.in` files, each
+   is processed to `output/<id>.out` next to `main.ts`.
 3. Else stdin is read and the result is written to stdout:
 
 ```sh
-printf 'beta alpha beta gamma alpha beta\ndelta alpha\n' | node main.mjs
+printf 'beta alpha beta gamma alpha beta\ndelta alpha\n' | node main.ts
 ```
 
 ```text
@@ -40,7 +40,7 @@ No dependencies; Node standard library only.
 ## Algorithm
 
 - The whole input is read synchronously as a `Buffer` and scanned byte by
-  byte; separators are any bytes outside `a-z` (space, tab, newline, CR).
+  byte; separators are whitespace bytes (space, tab, newline, CR).
 - Each word is hashed incrementally while scanning (FNV-1a style multiply
   via `Math.imul`, plus a final avalanche mix) — no string is allocated per
   word.
@@ -65,9 +65,8 @@ diffed against `examples/reference/*.out`):
 - `ex2-edges` — OK
 - `ex3-few` — OK
 - `p1-practice` — OK (1,367,524 bytes, 209,644 tokens, 20,001 distinct;
-  about 0.19–0.20 s wall / 0.13–0.14 s user per run including Node startup
-  on the build machine)
+  about 0.30 s wall per run including Node startup on the build machine)
 
-Folder mode was also verified by copying `main.mjs` plus an `input/`
+Folder mode was also verified by copying `main.ts` plus an `input/`
 folder to a scratch directory and running it from elsewhere; the produced
 `output/*.out` matched the references.
